@@ -1,0 +1,138 @@
+:root {
+    --primary: #0078d4;
+    --primary-hover: #005a9e;
+    --bg: #f3f2f1;
+    --card: #ffffff;
+    --text: #323130;
+    --border: #edebe9;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 { color: var(--primary); font-weight: 600; }
+
+.card {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1.6px 3.6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.upload-group {
+    display: flex;
+    gap: 10px;
+}
+
+input[type="file"] {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px dashed var(--primary);
+    border-radius: 4px;
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover { background-color: var(--primary-hover); }
+
+button:disabled { background-color: #a19f9d; cursor: not-allowed; }
+
+button.secondary {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.file-info { display: flex; align-items: center; gap: 15px; }
+
+.thumb {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #eee;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-action {
+    text-decoration: none; /* Remove sublinhado do link */
+    border: 1px solid transparent;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 20px; /* Formato pílula */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* Espaço entre ícone e texto */
+}
+
+/* Estilo Específico: Botão Download (Azure Blue) */
+.btn-download {
+    background-color: #e1f0fe; /* Azul bem claro */
+    color: #0078d4; /* Azul Azure */
+    border-color: #c7e0f4;
+}
+
+.btn-download:hover {
+    background-color: #0078d4; /* Fundo Azul Azure no hover */
+    color: white;
+}
+
+/* Estilo Específico: Botão Excluir (Vermelho - já tínhamos) */
+.btn-delete {
+    background-color: #fee2e2; /* Vermelho bem claro */
+    color: #dc2626; /* Vermelho escuro */
+    border-color: #fecaca;
+}
+
+.btn-delete:hover {
+    background-color: #dc2626; /* Fundo Vermelho no hover */
+    color: white;
+}

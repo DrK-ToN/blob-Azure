@@ -1,0 +1,24 @@
+{
+    "name": "azure-blob-api",
+    "version": "1.0.0",
+    "type": "module",
+    "dependencies": {
+        "@azure/storage-blob": "^12.31.0",
+        "dotenv": "^17.3.1",
+        "express": "^5.2.1",
+        "multer": "^2.0.2"
+    },
+    "scripts": {
+        "start": "node dist/server.js",
+        "build": "tsc",
+        "dev": "tsx watch server.ts"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.6",
+        "@types/multer": "^2.0.0",
+        "@types/node": "^25.3.2",
+        "ts-node-dev": "^2.0.0",
+        "tsx": "^4.21.0",
+        "typescript": "^5.9.3"
+    }
+}

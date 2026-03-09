@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Blob Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Azure Blob Manager</h1>
+            <p>Gerenciamento de Imagens - Azure Storage</p>
+        </header>
+
+        <main>
+            <section class="card">
+                <h3>Enviar Nova Imagem</h3>
+                <div class="upload-group">
+                    <input type="file" id="fileInput" accept="image/*">
+                    <button id="uploadBtn">Fazer Upload</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h3>Arquivos no Storage</h3>
+                    <button class="secondary" id="refreshBtn">Atualizar</button>
+                </div>
+
+                <div id="fileList" class="file-list">
+                    <div class="empty-state">Carregando arquivos...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
