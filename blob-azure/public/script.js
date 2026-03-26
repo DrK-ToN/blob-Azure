@@ -1,7 +1,75 @@
 const fileInput = document.getElementById('fileInput');
 const uploadBtn = document.getElementById('uploadBtn');
 const refreshBtn = document.getElementById('refreshBtn');
+const refreshLogsBtn = document.getElementById('refreshLogsBtn');
 const fileList = document.getElementById('fileList');
+const logsList = document.getElementById('logsList');
+
+// Formatar ação para display
+function formatAction(action) {
+    const actions = {
+        UPLOAD: 'UPLOAD',
+        DOWNLOAD: 'DOWNLOAD',
+        DELETE: 'DELETE',
+    };
+    return actions[action] || action;
+}
+
+// Formatar timestamp
+function formatTimestamp(timestamp) {
+    const date = new Date(timestamp);
+    return date.toLocaleString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+    });
+}
+
+// Carregar logs
+async function loadLogs() {
+    logsList.innerHTML = '<div class="empty-state">Buscando logs...</div>';
+    try {
+        const res = await fetch('/logs');
+        const logs = await res.json();
+
+        if (logs.length === 0) {
+            logsList.innerHTML =
+                '<div class="empty-state">Nenhum log registrado ainda.</div>';
+            return;
+        }
+
+        logsList.innerHTML = logs
+            .map(
+                (log) => `
+            <div class="log-item">
+                <div style="flex: 0 0 auto;">
+                    <span class="log-action ${log.action.toLowerCase()}">
+                        ${formatAction(log.action)}
+                    </span>
+                </div>
+                <div class="log-info">
+                    <div class="log-file">📄 ${log.fileName}</div>
+                    <div class="log-details">${log.details}</div>
+                </div>
+                <div style="flex: 0 0 auto; text-align: right;">
+                    <div class="log-status ${log.status}">
+                        ${log.status.toUpperCase()}
+                    </div>
+                    <div class="log-timestamp">${formatTimestamp(log.timestamp)}</div>
+                </div>
+            </div>
+        `,
+            )
+            .join('');
+    } catch (err) {
+        logsList.innerHTML =
+            '<div class="empty-state" style="color: red;">Erro ao carregar logs.</div>';
+        console.error('Erro ao carregar logs:', err);
+    }
+}
 
 // Carregar a lista de imagens
 async function loadFiles() {
@@ -62,6 +130,7 @@ async function uploadFile() {
             fileInput.value = '';
             alert('Upload concluído!');
             loadFiles();
+            loadLogs(); // Atualizar logs após upload
         }
     } catch (err) {
         alert('Erro técnico no upload.');
@@ -80,6 +149,7 @@ async function deleteFile(name) {
         if (response.ok) {
             alert('Excluído com sucesso!');
             loadFiles(); // Atualiza a lista automaticamente
+            loadLogs(); // Atualizar logs após delete
         }
     } catch (err) {
         alert('Erro ao tentar excluir.');
@@ -89,6 +159,10 @@ async function deleteFile(name) {
 // Event Listeners
 uploadBtn.addEventListener('click', uploadFile);
 refreshBtn.addEventListener('click', loadFiles);
+refreshLogsBtn.addEventListener('click', loadLogs);
 
 // Inicialização
-document.addEventListener('DOMContentLoaded', loadFiles);
+document.addEventListener('DOMContentLoaded', () => {
+    loadFiles();
+    loadLogs();
+});

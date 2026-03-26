@@ -136,3 +136,80 @@ button.secondary {
     background-color: #dc2626; /* Fundo Vermelho no hover */
     color: white;
 }
+
+.logs-list {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    gap: 15px;
+}
+
+.log-item:last-child {
+    border-bottom: none;
+}
+
+.log-action {
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 3px;
+    width: 80px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.log-action.upload { background-color: #c6f6d5; color: #22543d; }
+.log-action.download { background-color: #bee3f8; color: #2c5282; }
+.log-action.delete { background-color: #fed7d7; color: #742a2a; }
+
+.log-info {
+    flex: 1;
+}
+
+.log-file { font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+
+.log-details {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 4px 0;
+}
+
+.log-status {
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.log-status.sucesso {
+    background-color: #c6f6d5;
+    color: #22543d;
+}
+
+.log-status.erro {
+    background-color: #fed7d7;
+    color: #742a2a;
+}
+
+.log-timestamp {
+    font-size: 0.8rem;
+    color: #999;
+    white-space: nowrap;
+}
+
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-style: italic;
+}
